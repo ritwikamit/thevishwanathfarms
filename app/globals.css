@@ -2566,7 +2566,7 @@ textarea:focus-visible {
   .hero-eyebrow,
   .hero-subcopy,
   .hero-facts {
-    display: none;
+    display: none !important;
   }
 
   .hero-headline {
@@ -2579,7 +2579,7 @@ textarea:focus-visible {
   }
 
   .hero-ctas > :nth-child(n + 2) {
-    display: none;
+    display: none !important;
   }
 
   .hero-ctas > a,
