@@ -169,7 +169,7 @@ textarea:focus-visible {
 }
 
 .loader-logo-img {
-  width: min(520px, 82vw);
+  width: min(360px, 68vw);
   height: auto;
   display: block;
   object-fit: contain;
@@ -2563,6 +2563,12 @@ textarea:focus-visible {
     padding: 16px 16px 20px;
   }
 
+  .hero-eyebrow,
+  .hero-subcopy,
+  .hero-facts {
+    display: none;
+  }
+
   .hero-headline {
     font-size: clamp(30px, 8vw, 46px);
   }
@@ -2572,26 +2578,19 @@ textarea:focus-visible {
     align-items: stretch;
   }
 
+  .hero-ctas > :nth-child(n + 2) {
+    display: none;
+  }
+
   .hero-ctas > a,
   .hero-ctas > button {
     width: 100%;
   }
 
-  .hero-facts {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-fact + .hero-fact {
-    padding-left: 0;
-    border-left: 0;
-    padding-top: 10px;
-    border-top: 1px solid rgba(250, 247, 239, 0.2);
-  }
-
   .sound-btn {
     left: 12px;
     right: auto;
-    bottom: calc(74px + env(safe-area-inset-bottom));
+    bottom: calc(16px + env(safe-area-inset-bottom));
   }
 
   .scroll-up-btn {

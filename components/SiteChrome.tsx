@@ -355,6 +355,24 @@ export function SiteFooter({
     return () => observer.disconnect();
   }, [shouldLoadVideo]);
 
+  useEffect(() => {
+    const video = footerVideoRef.current;
+    const container = sentinelRef.current;
+    if (!video || !container || typeof IntersectionObserver === "undefined") return;
+    const playObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.05 }
+    );
+    playObserver.observe(container);
+    return () => playObserver.disconnect();
+  }, [footerVideoRef, shouldLoadVideo]);
+
   return (
     <div className="footer-outer-frame" ref={sentinelRef}>
       <footer className="footer-edgy-box" ref={footerBoxRef}>
@@ -378,68 +396,6 @@ export function SiteFooter({
         <div className="footer-video-fade" aria-hidden="true" />
 
         <div className="footer-inner">
-          <div className="footer-top-bar">
-            <div className="footer-links">
-              <Link
-                href="/"
-                className="footer-link"
-                onClick={(e) => {
-                  if (pathname === "/" && onHomeNavigate) {
-                    e.preventDefault();
-                    onHomeNavigate();
-                  } else {
-                    scrollPageToTop();
-                  }
-                }}
-              >
-                Home
-              </Link>
-              <Link href="/about" className="footer-link" onClick={scrollPageToTop}>
-                About
-              </Link>
-              <Link href="/ambience" className="footer-link" onClick={scrollPageToTop}>
-                Ambience
-              </Link>
-              <Link href="/decorations" className="footer-link" onClick={scrollPageToTop}>
-                Decor
-              </Link>
-              <Link href="/celebs" className="footer-link" onClick={scrollPageToTop}>
-                Celebs
-              </Link>
-              <Link href="/gallery" className="footer-link" onClick={scrollPageToTop}>
-                Gallery
-              </Link>
-              <Link href="/review" className="footer-link" onClick={scrollPageToTop}>
-                Review Us
-              </Link>
-              <a
-                href="https://www.instagram.com/the.vishwanath.farms/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-link"
-              >
-                Instagram
-              </a>
-              <button
-                type="button"
-                className="footer-link"
-                onClick={() => onOpenLegal("privacy")}
-              >
-                Privacy
-              </button>
-              <button
-                type="button"
-                className="footer-link"
-                onClick={() => onOpenLegal("terms")}
-              >
-                Terms
-              </button>
-            </div>
-
-            <button type="button" className="pill lbl" onClick={onOpenEnquiry}>
-              ENQUIRE
-            </button>
-          </div>
 
           <div className="footer-center">
             <Link
@@ -667,38 +623,6 @@ export function SitePageShell({
         onOpenLegal={(mode) => setLegalModal(mode)}
         footerVideoRef={footerVideoRef}
       />
-
-      {/* Mobile sticky contact bar */}
-      <div className="mobile-bar" role="region" aria-label="Quick contact actions">
-        <a
-          href={VENUE_PHONE_TEL}
-          className="mobile-bar-btn"
-          onClick={() =>
-            trackSiteEvent("contact_click", { channel: "phone", page: "bar" })
-          }
-        >
-          Call
-        </a>
-        <a
-          href={VENUE_WHATSAPP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mobile-bar-btn"
-          style={{ gap: 6 }}
-          onClick={() =>
-            trackSiteEvent("contact_click", { channel: "whatsapp", page: "bar" })
-          }
-        >
-          <WhatsAppIcon size={14} /> WhatsApp
-        </a>
-        <button
-          type="button"
-          className="mobile-bar-btn mobile-bar-btn--primary"
-          onClick={openEnquiry}
-        >
-          Enquire
-        </button>
-      </div>
 
       <button
         type="button"
