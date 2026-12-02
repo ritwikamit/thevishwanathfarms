@@ -356,7 +356,7 @@ export function SiteFooter({
   }, [shouldLoadVideo]);
 
   useEffect(() => {
-    const video = footerVideoRef.current;
+    const video = footerVideoRef?.current;
     const container = sentinelRef.current;
     if (!video || !container || typeof IntersectionObserver === "undefined") return;
     const playObserver = new IntersectionObserver(
