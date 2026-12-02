@@ -2600,7 +2600,7 @@ textarea:focus-visible {
   .sound-btn {
     left: 12px;
     right: auto;
-    bottom: calc(16px + env(safe-area-inset-bottom));
+    bottom: calc(74px + env(safe-area-inset-bottom));
   }
 
   .scroll-up-btn {

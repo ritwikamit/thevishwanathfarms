@@ -1837,6 +1837,36 @@ export default function SavarraLanding({ mapsApiKey = "" }: { mapsApiKey?: strin
         footerVideoRef={footerVideoRef}
       />
 
+      {/* Mobile sticky contact bar */}
+      <div className="mobile-bar" role="region" aria-label="Quick contact actions">
+        <a
+          href={VENUE_PHONE_TEL}
+          className="mobile-bar-btn"
+          onClick={() => trackSiteEvent("contact_click", { channel: "phone", page: "bar" })}
+        >
+          Call
+        </a>
+        <a
+          href={VENUE_WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mobile-bar-btn"
+          style={{ gap: 6 }}
+          onClick={() =>
+            trackSiteEvent("contact_click", { channel: "whatsapp", page: "bar" })
+          }
+        >
+          <WhatsAppIcon size={14} /> WhatsApp
+        </a>
+        <button
+          type="button"
+          className="mobile-bar-btn mobile-bar-btn--primary"
+          onClick={() => openEnquiryModal()}
+        >
+          Enquire
+        </button>
+      </div>
+
       {/* Sound equalizer toggle */}
       <button
         type="button"
