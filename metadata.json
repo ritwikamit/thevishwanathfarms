@@ -1,0 +1,8 @@
+{
+  "name": "The Vishwanath Farms",
+  "description": "Private safari lodge investment in the Southern Plains. Long-term value, sustainable stays, and exclusive limited ownership.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
